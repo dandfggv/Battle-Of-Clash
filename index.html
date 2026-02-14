@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Battle of Clash – Official Download</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --bg1: #050816;
+  --bg2: #02030a;
+  --accent: #00c6ff;
+  --accent-soft: rgba(0, 198, 255, 0.2);
+  --text-main: #f5f5f5;
+  --text-sub: #a0a4c0;
+  --card-bg: rgba(15, 20, 40, 0.9);
+  --border-soft: rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b1f4a 0, #050816 45%, #02030a 100%);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* Parallax layers */
+.parallax-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
+}
+
+.parallax-layer.layer1 {
+  background: radial-gradient(circle at 10% 0, rgba(0, 198, 255, 0.18), transparent 60%);
+}
+
+.parallax-layer.layer2 {
+  background: radial-gradient(circle at 90% 100%, rgba(255, 255, 255, 0.08), transparent 60%);
+}
+
+/* Particles canvas */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+
+/* Main layout */
+.wrapper {
+  max-width: 1200px;
+  margin: 40px auto 60px;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffffff, #00c6ff 40%, #003b5f 80%);
+  box-shadow:
+    0 0 18px rgba(0, 198, 255, 0.7),
+    0 0 40px rgba(0, 198, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-circle::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  opacity: 0.7;
+}
+
+.title-block h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title-block span {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.header-right {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+}
+
+/* Grid layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+  gap: 22px;
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+  padding: 18px 18px 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 0 0, rgba(0, 198, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.06), transparent 55%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Download section */
+.tagline {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+
+.big-text {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+.big-text span {
+  color: var(--accent);
+}
+
+.features {
+  list-style: none;
+  margin-bottom: 16px;
+}
+
+.features li {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.features li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(0, 198, 255, 0.8);
+}
+
+.download-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: #020308;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #00c6ff, #4df3ff);
+  box-shadow:
+    0 0 18px rgba(0, 198, 255, 0.9),
+    0 10px 30px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.download-btn span.icon {
+  font-size: 1.1rem;
+}
+
+.download-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.7), transparent 60%);
+  opacity: 0;
+  transform: translateX(-40%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.download-btn:hover::before {
+  opacity: 1;
+  transform: translateX(40%);
+}
+
+.download-btn:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow:
+    0 0 12px rgba(0, 198, 255, 0.7),
+    0 6px 18px rgba(0, 0, 0, 0.9);
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+}
+
+.counter {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  margin-top: 6px;
+}
+
+/* Right column: screenshots + patch notes + Discord */
+.section-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  filter: saturate(1.2);
+}
+
+/* Patch notes */
+.patch-notes {
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  padding-right: 4px;
+  white-space: pre-wrap;
+}
+
+/* Discord widget */
+.discord-widget {
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  height: 200px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 18px;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer span.accent {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<div class="parallax-layer layer1"></div>
+<div class="parallax-layer layer2"></div>
+<canvas id="particles"></canvas>
+
+<div class="wrapper">
+  <header class="header">
+    <div class="logo-block">
+      <div class="logo-circle"></div>
+      <div class="title-block">
+        <h1>BATTLE OF CLASH</h1>
+        <span>Tower Defense • PC Client</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div>Official Download Portal</div>
+      <div id="versionLabel">Version: loading…</div>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- LEFT: Download -->
+    <section class="card">
+      <div class="card-inner">
+        <div class="tagline">Official PC download</div>
+        <div class="big-text">
+          Get the <span>Battle of Clash</span> client and game in a single installer.
+        </div>
+
+        <ul class="features">
+          <li>One-click installer for game + launcher</li>
+          <li>Custom Windows client with animated UI</li>
+          <li>Patch notes, login screen, and play button</li>
+          <li>Optimized for Windows 10 / 11</li>
+        </ul>
+
+        <div class="download-row">
+          <a id="downloadBtn" class="download-btn"
+             href="https://github.com/dandfggv/Battle-Of-Clash/releases/tag/Installer"
+             target="_blank">
+            <span class="icon">⬇</span>
+            <span>Download Installer</span>
+          </a>
+          <div class="hint">
+            Opens the latest Battle of Clash installer from GitHub Releases.
+          </div>
+        </div>
+
+        <div class="counter" id="downloadCounter">
+          Downloads: loading…
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Screenshots + Patch Notes + Discord -->
+    <section class="card">
+      <div class="card-inner">
+        <div class="section-title">Screenshots</div>
+        <div class="gallery">
+          <!-- Replace these URLs with your own later if you want -->
+          <img src="https://images.pexels.com/photos/907173/pexels-photo-907173.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Screenshot 1">
+          <img src="https://images.pexels.com/photos/907173/pexels-photo-907173.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Screenshot 2">
+          <img src="https://images.pexels.com/photos/907173/pexels-photo-907173.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Screenshot 3">
+        </div>
+
+        <div class="section-title">Patch Notes</div>
+        <div id="patchNotes" class="patch-notes">
+          Loading latest patch notes from GitHub…
+        </div>
+
+        <div class="section-title" style="margin-top:10px;">Discord</div>
+        <div class="discord-widget">
+          <iframe
+            src="https://discord.com/widget?id=1397042697600106618&theme=dark"
+            width="100%"
+            height="100%"
+            allowtransparency="true"
+            frameborder="0"
+            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <span class="accent">Battle of Clash</span> • All rights reserved.</div>
+    <div>Hosted on GitHub Pages • Data from GitHub API</div>
+  </footer>
+</div>
+
+<script>
+// ---------- Parallax ----------
+(function() {
+  const layers = document.querySelectorAll('.parallax-layer');
+  function onMove(e) {
+    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+    layers.forEach((layer, i) => {
+      const depth = (i + 1) * 10;
+      layer.style.transform = `translate3d(${x * depth}px, ${y * depth}px, 0)`;
+    });
+  }
+  window.addEventListener('mousemove', onMove);
+})();
+
+// ---------- Particles ----------
+(function() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    createParticles();
+  }
+
+  function createParticles() {
+    particles = [];
+    const count = Math.floor((w * h) / 20000);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 2 + 0.5,
+        a: Math.random() * 0.6 + 0.2
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#00c6ff';
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
+      ctx.globalAlpha = p.a;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+// ---------- GitHub API: latest release, download link, patch notes, counter ----------
+(async function() {
+  const repoOwner = 'dandfggv';
+  const repoName = 'Battle-Of-Clash';
+  const apiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/releases/latest`;
+
+  const versionLabel = document.getElementById('versionLabel');
+  const patchNotesEl = document.getElementById('patchNotes');
+  const downloadCounterEl = document.getElementById('downloadCounter');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  try {
+    const res = await fetch(apiUrl);
+    if (!res.ok) throw new Error('GitHub API error');
+    const data = await res.json();
+
+    // Version
+    if (data.tag_name) {
+      versionLabel.textContent = `Version: ${data.tag_name}`;
+    } else {
+      versionLabel.textContent = 'Version: latest';
+    }
+
+    // Patch notes from release body
+    if (data.body) {
+      patchNotesEl.textContent = data.body;
+    } else {
+      patchNotesEl.textContent = 'No patch notes available for this release.';
+    }
+
+    // Download link + counter from first asset
+    if (data.assets && data.assets.length > 0) {
+      const asset = data.assets[0];
+      if (asset.browser_download_url) {
+        downloadBtn.href = asset.browser_download_url;
+        downloadBtn.target = '_blank';
+      }
+      if (typeof asset.download_count === 'number') {
+        downloadCounterEl.textContent = `Downloads: ${asset.download_count}`;
+      } else {
+        downloadCounterEl.textContent = 'Downloads: unavailable';
+      }
+    } else {
+      downloadCounterEl.textContent = 'Downloads: no assets found';
+    }
+  } catch (e) {
+    versionLabel.textContent = 'Version: unknown';
+    patchNotesEl.textContent = 'Failed to load patch notes from GitHub.';
+    downloadCounterEl.textContent = 'Downloads: unavailable';
+  }
+})();
+</script>
+
+</body>
+</html>
